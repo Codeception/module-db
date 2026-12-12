@@ -22,7 +22,6 @@
         "codeception/codeception": "*@dev"
     },
     "require-dev": {
-        "behat/gherkin": "~4.10.0",
         "squizlabs/php_codesniffer": "*"
     },
     "conflict": {
