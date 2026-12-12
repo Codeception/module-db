@@ -664,7 +664,7 @@ class Db extends Module implements DbInterface
             try {
                 $this->_getDriver()->deleteQueryByCriteria($row['table'], $row['primary']);
             } catch (Exception $e) {
-                $this->debug("Couldn't delete record " . json_encode($row['primary'], JSON_THROW_ON_ERROR) . " from {$row['table']}");
+                $this->debug("Couldn't delete record " . json_encode($row['primary'], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . " from {$row['table']}");
             }
         }
 
