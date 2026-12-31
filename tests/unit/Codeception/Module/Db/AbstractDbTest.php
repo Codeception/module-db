@@ -7,6 +7,7 @@ use Codeception\Lib\ModuleContainer;
 use Codeception\Stub;
 use Codeception\Test\Unit;
 use Codeception\TestInterface;
+use PHPUnit\Framework\AssertionFailedError;
 
 abstract class AbstractDbTest extends Unit
 {
@@ -84,6 +85,22 @@ abstract class AbstractDbTest extends Unit
     public function testSeeInDatabase()
     {
         $this->module->seeInDatabase('users', ['name' => 'davert']);
+    }
+
+    public function testSeeInDatabaseFailureMessageContainsUnescapedUnicode()
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage('No matching records found for criteria {"name":"Юзер"} in table users');
+
+        $this->module->seeInDatabase('users', ['name' => 'Юзер']);
+    }
+
+    public function testCountInDatabaseFailureMessageContainsUnescapedUnicode()
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage('for criteria {"name":"Юзер"} in table users');
+
+        $this->module->seeNumRecords(1, 'users', ['name' => 'Юзер']);
     }
 
     public function testCountInDatabase()
